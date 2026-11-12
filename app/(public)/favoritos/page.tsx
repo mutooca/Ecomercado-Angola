@@ -110,17 +110,20 @@ export default function Favoritos() {
                     </h3>
                     <p className="text-zinc-600">{p.vendedor}</p>
                   </div>
-                  <div className="mt-1 flex justify-between py-2.5">
-                    <Link
-                      href={"/detalhesVaso"}
-                      className=" text-amber-500 text-sm py-2 inline-flex hover:underline transform"
-                    >
-                      Ver detalhes <ArrowRight size={18} />{" "}
-                    </Link>
+                  <div className="mt-1 flex justify-between ">
+                    <span className="text-green-700 text-xl font-semibold">
+                      {p.preco} kz
+                    </span>
                     <button className="rounded-full p-2.5  bg-green-800 cursor-pointer text-white font-semibold">
                       <ShoppingCart size={20} />
                     </button>
                   </div>
+                  <Link
+                    href={"/detalhesCarrinho"}
+                    className=" text-amber-500 text-sm inline-flex mb-4 hover:underline transform"
+                  >
+                    Ver detalhes <ArrowRight size={18} />{" "}
+                  </Link>
                 </div>
               </div>
             ))}
