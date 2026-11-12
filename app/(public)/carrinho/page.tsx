@@ -3,8 +3,8 @@
 import { useState, useEffect } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { Trash2, Minus, Plus, Leaf, ShoppingCart, Recycle } from "lucide-react";
-import { ItemCarrinho } from "@/app/types"; // Ajusta o caminho se necessário
+import { Trash2, Minus, Plus, ShoppingCart, Recycle } from "lucide-react";
+import { ItemCarrinho } from "@/app/types";
 import { carrinhoMock } from "@/app/date/mocks";
 
 export default function CarrinhoPage() {

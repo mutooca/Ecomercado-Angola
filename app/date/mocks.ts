@@ -1,4 +1,4 @@
-import { Vendedor, ItemCarrinho } from "../types";
+import { Vendedor, ItemCarrinho, Favorito } from "../types";
 
 export const vendedoresMock: Vendedor[] = [
   {
@@ -72,6 +72,31 @@ export const carrinhoMock: ItemCarrinho[] = [
     categoria: "Pneus reciclados",
     precoUnitaio: 8900,
     quantidade: 2,
+    imagem: "/img/bolsas.jpg",
+  },
+];
+
+export const favoritosMock: Favorito[] = [
+  {
+    id: 1,
+    produtoId: 101,
+    nome: "Vaso de vidro reciclado",
+    vendedor: "Cooperativa Kilamba",
+    local: "Luanda",
+    categoria: "Vidro reciclado",
+    preco: 4500,
+    avaliacao: 4.8,
+    imagem: "/img/vaso.jpg",
+  },
+  {
+    id: 2,
+    produtoId: 102,
+    nome: "Bolsa em borracha de pneu",
+    vendedor: "ReUso Angola",
+    local: "Luanda",
+    categoria: "Pneus reciclados",
+    preco: 8900,
+    avaliacao: 4.6,
     imagem: "/img/bolsas.jpg",
   },
 ];

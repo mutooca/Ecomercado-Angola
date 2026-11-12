@@ -18,3 +18,15 @@ export interface ItemCarrinho {
   quantidade: number;
   imagem: string;
 }
+
+export interface Favorito {
+  id: number;
+  productId: number;
+  nome: string;
+  vendedor: string;
+  local: string;
+  categoria: string;
+  preco: number;
+  avaliacao: number;
+  imagem: number;
+}
