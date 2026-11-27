@@ -12,7 +12,6 @@ import Link from "next/link";
 import { Favorito } from "@/app/types";
 import { favoritosMock } from "@/app/date/mocks";
 import { useState, useEffect } from "react";
-import relogio from "../../../public/img/relogio.jpg";
 
 export default function Favoritos() {
   const [itens, setItens] = useState<Favorito[]>([]);
@@ -48,7 +47,7 @@ export default function Favoritos() {
           Os meus favoritos
         </h1>
         <p className="text-zinc-500">
-          {itens.length} {itens.length === 1 ? "produto" : "favoritos"}
+          {itens.length} {itens.length === 1 ? "Favorito" : "Favoritos"}
         </p>
       </div>
       {itens.length === 0 ? (
@@ -119,7 +118,7 @@ export default function Favoritos() {
                     </button>
                   </div>
                   <Link
-                    href={"/detalhesCarrinho"}
+                    href={`/detalhesCarrinho/`}
                     className=" text-amber-500 text-sm inline-flex mb-4 hover:underline transform"
                   >
                     Ver detalhes <ArrowRight size={18} />{" "}

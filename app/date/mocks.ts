@@ -1,4 +1,4 @@
-import { Vendedor, ItemCarrinho, Favorito } from "../types";
+import { Vendedor, ItemCarrinho, Favorito, Categorias } from "../types";
 
 export const vendedoresMock: Vendedor[] = [
   {
@@ -99,4 +99,22 @@ export const favoritosMock: Favorito[] = [
     avaliacao: 4.6,
     imagem: "/img/bolsas.jpg",
   },
+];
+export const categoria: Categorias[] = [
+  { id: 1, nome: "Decoração", slug: "decoracao", imagem: "/img/decoracao.jpg" },
+  { id: 2, nome: "Moda & Acessórios", slug: "moda", imagem: "/img/moda.jpg" },
+  {
+    id: 3,
+    nome: "Utilidades",
+    slug: "utilidades",
+    imagem: "/img/utilidades.jpg",
+  },
+  { id: 4, nome: "Arte", slug: "arte", imagem: "/img/arte.jpg" },
+  {
+    id: 5,
+    nome: "Mobiliário",
+    slug: "mobiliario",
+    imagem: "/img/mobiliario.jpg",
+  },
+  { id: 6, nome: "Papelaria", slug: "papelaria", imagem: "/img/papelaria.jpg" },
 ];

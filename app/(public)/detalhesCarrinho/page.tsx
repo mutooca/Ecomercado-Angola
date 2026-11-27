@@ -6,6 +6,7 @@ import {
   MapPin,
   ArrowRight,
   ShoppingCart,
+  X,
 } from "lucide-react";
 import Image from "next/image";
 import vasos from "../../../public/img/vaso.jpg";
@@ -16,6 +17,7 @@ import Link from "next/link";
 
 export default function DetalhesCarrinho() {
   const [itens, setItens] = useState<ItemCarrinho[]>([]);
+  const [comentar, setComentar] = useState(false);
 
   useEffect(() => {
     setTimeout(() => {
@@ -25,22 +27,77 @@ export default function DetalhesCarrinho() {
   return (
     <div className="min-h-screen bg-white">
       <div className="max-w-7xl mx-auto px-4 pt-6 ">
-        <Link
-          href={"/"}
-          className="text-zinc-500 text-sm font-semibold inline-flex gap-1 items-center"
-        >
-          Voltar
-          <ArrowRight size={16} />
-        </Link>
+        <div className="flex justify-between  items-center">
+          <Link
+            href={"/"}
+            className="text-zinc-500 text-sm font-semibold inline-flex gap-1 items-center"
+          >
+            Voltar
+            <ArrowRight size={16} />
+          </Link>
+          <button
+            onClick={() => setComentar(!comentar)}
+            className="rounded-2xl bg-green-700 text-white px-4 py-2"
+          >
+            Adicionar comentario
+          </button>
+        </div>
+        {comentar && (
+          <div
+            onClick={() => setComentar(false)}
+            className="bg-black/60  fixed inset-0 z-50 h-screen w-full mx-auto flex justify-center  pt-10 md:pt-20"
+          >
+            <div
+              onClick={(e) => e.stopPropagation()} // Impede que o clique dentro do cartão feche o modal
+              className="mt-2 rounded-2xl bg-white shadow-lg px-6 py-6 border max-w-2xl w-full mb-8  "
+            >
+              <button
+                onClick={() => setComentar(false)}
+                className="flex justify-between items-start mb-2 text-zinc-500 hover:text-red-500 transition-colors"
+              >
+                <X size={24} />
+              </button>
+              <div className="flex justify-between items-start mb-4 mt-4">
+                <div>
+                  <h2 className="font-semibold text-zinc-800 text-3xl mb-1">
+                    Para melhor interação com o Produtor
+                  </h2>
+                  <p className="text-zinc-500 ">Escreva o seu comentário</p>
+                </div>
+              </div>
+              <form action="" className="space-y-2 mt-4">
+                <div className="flex flex-col space-y-2">
+                  <label
+                    htmlFor=""
+                    className="font-semibold text-zinc-700 text-xs"
+                  >
+                    Mensagem
+                  </label>
+                  <textarea
+                    name=""
+                    id=""
+                    className="border  h-30 border-zinc-200 rounded-lg pl-4 outline-green-600 px-2 py-1"
+                  ></textarea>
+                  <button
+                    type="submit"
+                    className="rounded-2xl mt-2 px-4 py-2 bg-green-700 text-white font-medium w-full hover:text-amber-500 transition-colors  "
+                  >
+                    Enviar Comentário
+                  </button>
+                </div>
+              </form>
+            </div>
+          </div>
+        )}
         <div className="pt-10 ">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 h-[400px]">
-            <div className="relative overflow-hidden rounded-2xl bg-zinc-200 flex ">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 ">
+            <div className="relative aspect-square  overflow-hidden rounded-2xl bg-zinc-200 flex ">
               <Image
                 alt={"Vaso"}
                 src={vasos}
                 fill
                 sizes="(max-width:640px, 100vw), (max-width:100px, 50vw)"
-                className="object-cover hover:scale-105 transition-transform duration-100 ease-out"
+                className="object-cover hover:scale-105 transition-transform duration-300 ease-out"
               />
             </div>
 
@@ -118,6 +175,73 @@ export default function DetalhesCarrinho() {
                 </div>
               </div>
             </div>
+          </div>
+        </div>
+        <div className="mt-4 flex flex-col gap-2 pt-6">
+          <h2 className="text-zinc-800 text-xl font-semibold leading-tight">
+            Produtos relacionados
+          </h2>
+          <div className="grid gid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mt-2">
+            {itens.map((prl) => (
+              <div
+                key={prl.id}
+                className="border border-zinc-200 rounded-lg group flex flex-col overflow-hidden shadow-2xl hover:shadow-xl transform cursor-pointer"
+              >
+                <div className="relative overflow-hidden aspect-square">
+                  <Image
+                    alt={prl.nome}
+                    src={prl.imagem}
+                    fill
+                    sizes="(max-width:640px, 100vw), (max-width:100px, 33vw, 20vw)"
+                    className="object-cover group-hover:scale-115 transition-transform ease-in-out duration-300"
+                  />
+                  <span className="absolute rounded-full text-sm flex items-center px-4 py-1 bg-white top-2 left-2 gap-2 text-green-700">
+                    <Recycle size={14} />
+                    {prl.categoria}
+                  </span>
+                  <span className="absolute rounded-full flex items-center  bg-white p-2 gap-2 top-2 right-2 text-zinc-500 cursor-pointer hover:text-red-500">
+                    <Heart size={14} />
+                  </span>
+                </div>
+                <div className="flex flex-col flex-1 px-2 pt-4">
+                  <div className="flex justify-between">
+                    <span className="gap-1 items-center flex text-zinc-500 text-xs">
+                      <MapPin size={12} />
+                      {prl.local}
+                    </span>
+                    <span className="gap-1 flex items-center text-zinc-500 text-xs">
+                      <Star
+                        size={14}
+                        className="fill-amber-600 text-amber-600"
+                      />
+                      {prl.quantidade}
+                    </span>
+                  </div>
+                  <div className="gap-1 flex flex-col">
+                    <h3 className="text-xl text-zinc-800 font-semibold">
+                      {prl.nome}
+                    </h3>
+                    <span className="text-xs text-zinc-500">
+                      {prl.vendedor}
+                    </span>
+                  </div>
+                  <div className="flex justify-between px-1 pt-2">
+                    <p className="text-xl text-green-800 font-semibold">
+                      {prl.precoUnitaio} KZ
+                    </p>
+                    <button className="rounded-full p-3 bg-green-800 text-white">
+                      <ShoppingCart size={16} />
+                    </button>
+                  </div>
+                  <Link
+                    href={"/"}
+                    className="text-amber-600 flex py-2 items-center hover:underline"
+                  >
+                    Ver detalhes <ArrowRight size={12} />
+                  </Link>
+                </div>
+              </div>
+            ))}
           </div>
         </div>
       </div>
