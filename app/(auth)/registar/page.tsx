@@ -1,7 +1,7 @@
 export default function registar() {
   return (
     <div className="min-h-screen flex overflow-hidden">
-      <div className=" hidden md:flex flex-col md:w-1/2 bg-green-600"></div>
+      <div className=" hidden md:flex flex-col md:w-1/2 bg-green-800"></div>
       <div className="flex flex-col w-full justify-center items-center md:w-1/2 px-6 ">
         <div className="max-w-md w-full border border-zinc-200 rounded-2xl   p-8 shadow-2xl">
           <div>
@@ -21,7 +21,7 @@ export default function registar() {
               </label>
               <input
                 type="text"
-                className="border border-zinc-200 px-4 py-2 rounded outline-green-700 text-xs text-zinc-500"
+                className="border border-zinc-200 px-4 py-2 rounded outline-green-800 text-xs text-zinc-500"
                 placeholder="Digite o teu nome"
               />
             </div>
@@ -31,7 +31,7 @@ export default function registar() {
               </label>
               <input
                 type="email"
-                className="border border-zinc-200 px-4 py-2 rounded outline-green-700 text-xs text-zinc-500"
+                className="border border-zinc-200 px-4 py-2 rounded outline-green-800 text-xs text-zinc-500"
                 placeholder="Digite o teu nome"
               />
             </div>
@@ -41,7 +41,7 @@ export default function registar() {
               </label>
               <input
                 type="password"
-                className="border border-zinc-200 px-4 py-2 rounded outline-green-700 text-xs text-zinc-500"
+                className="border border-zinc-200 px-4 py-2 rounded outline-green-800 text-xs text-zinc-500"
                 placeholder="Digite o teu nome"
               />
             </div>
@@ -53,7 +53,7 @@ export default function registar() {
             </div>
             <button
               type="submit"
-              className="px-4 py-2 mt-4 rounded-lg shadow w-full bg-green-700 text-white font-semibold cursor-pointer"
+              className="px-4 py-2 mt-4 rounded-lg shadow w-full bg-green-800 text-white font-semibold cursor-pointer"
             >
               Criar conta
             </button>

@@ -91,7 +91,7 @@ export default function Home() {
 
           <h1 className="text-4xl md:text-6xl font-black leading-tight tracking-tight">
             Transformando <br />{" "}
-            <span className="text-green-700">resíduos</span> em <br />
+            <span className="text-green-800">resíduos</span> em <br />
             <span className="text-amber-600 italic font-serif">
               Oportunidades
             </span>
@@ -148,7 +148,7 @@ export default function Home() {
           </div>
           <div className="absolute inset-0 overflow-hidden bg-black/0 hover:bg-black/50 transition-tansform duration-200 cursor-pointer italic font-serif rounded-2xl"></div>
           <div className="absolute left-4 md:left-8 -bottom-6  rounded-2xl p-4 flex items-center mx-auto gap-2 bg-white border border-zinc-100 shadow-md mt-2">
-            <div className="p-2 rounded-full text-green-500 bg-green-100 items-center">
+            <div className="p-2 rounded-full text-green-800 bg-green-100 items-center">
               <Recycle size={22} className="" />
             </div>
             <div className="flex flex-col">
@@ -174,7 +174,7 @@ export default function Home() {
           </div>
           <Link
             href={"/productos"}
-            className="text-sm text-green-700  font-semibold flex items-center gap-1 hover:underline transform"
+            className="text-sm text-green-800  font-semibold flex items-center gap-1 hover:underline transform"
           >
             Ver todas <ArrowRight size={12} />
           </Link>
@@ -289,7 +289,7 @@ export default function Home() {
         </h2>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mx-auto mt-10">
           <div className="max-w-md">
-            <div className="inline-flex p-3 rounded-lg bg-green-700 items-center text-white">
+            <div className="inline-flex p-3 rounded-lg bg-green-800 items-center text-white">
               <Leaf size={22} />
             </div>
             <div className="mt-4">

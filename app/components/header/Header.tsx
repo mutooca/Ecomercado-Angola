@@ -14,14 +14,14 @@ export default function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
   return (
     <header className="sticky top-0 z-50 bg-white">
-      <div className="bg-green-700 text-sm text-white">
+      <div className="bg-green-800 text-sm text-white">
         <div className="flex justify-between max-w-7xl mx-auto items-center px-4 py-2">
           <p className="hidden sm:flex">
             🌱 Trasformando resíduos em oportunidades
           </p>
 
           <div className="flex gap-4 items-center ml-auto">
-            <Link href={"/login"} className="hover:text-green-500 transition">
+            <Link href={"/login"} className="hover:text-green-800 transition">
               Entrar
             </Link>
             <Link
@@ -36,7 +36,7 @@ export default function Header() {
 
       <div className="max-w-7xl px-4 py-4 flex justify-between items-center gap-4 mx-auto">
         <Link href={"/"} className="flex items-center gap-2">
-          <div className="rounded-full p-2 bg-green-700">
+          <div className="rounded-full p-2 bg-green-800">
             <Leaf className="w-5 h-5 text-white " />
           </div>
 
@@ -93,7 +93,7 @@ export default function Header() {
               <li>
                 <Link
                   href={link.href}
-                  className="text-gray-700 hover:text-green-700 transition"
+                  className="text-gray-700 hover:text-green-800 transition"
                 >
                   {link.name}
                 </Link>
@@ -110,7 +110,7 @@ export default function Header() {
                 <li>
                   <Link
                     href={link.href}
-                    className="text-gray-700 hover:text-green-700 transition"
+                    className="text-gray-700 hover:text-green-800 transition"
                   >
                     {link.name}
                   </Link>

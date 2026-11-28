@@ -3,7 +3,7 @@ import Link from "next/link";
 export default function Login() {
   return (
     <div className="flex min-h-screen overflow-hidden">
-      <div className="hidden bg-[#1dcaa2] md:flex flex-col  md:w-1/2">
+      <div className="hidden bg-green-800 md:flex flex-col  md:w-1/2">
         <div className="flex  gap-4 pt-8 px-6 ">
           <div className="bg-white/50 rounded-xl  p-3">
             <Heart size={26} className="text-white fill-amber-500" />
@@ -65,12 +65,12 @@ export default function Login() {
               </label>
               <input
                 type="password"
-                className="border border-zinc-200 rounded-lg px-4 py-2 outline-green-600 shadow-lg "
+                className="border border-zinc-200 rounded-lg px-4 py-2 outline-green-800 shadow-lg "
                 placeholder="••••••••"
               />
             </div>
-            <Link href={"/perfil"}>
-              <button className="rounded-lg mt-4 w-full px-4 py-2 text-white font-semibold shadow-2xl bg-[#1dcaa2] cursor-pointer">
+            <Link href={"/painel_c"}>
+              <button className="rounded-lg mt-4 w-full px-4 py-2 text-white font-semibold shadow-2xl bg-green-800 cursor-pointer">
                 Entrar
               </button>
             </Link>
